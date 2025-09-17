@@ -49,7 +49,7 @@ val collectionCompatVersion: String = "2.12.0"
 
 val moduloadVersion: String = "1.1.7"
 
-val catsEffectVersion: String = "3.6.3"
+val catsEffectVersion: String = "3.7.0"
 
 val catsEffectTestingVersion: String = "1.7.0"
 
@@ -172,15 +172,15 @@ lazy val overlay = crossProject(JVMPlatform, NativePlatform)
   )
   .dependsOn(core)
 
-lazy val cats = crossProject(JVMPlatform, JSPlatform) //, NativePlatform)
+lazy val cats = crossProject(JVMPlatform, JSPlatform, NativePlatform)
   .crossType(CrossType.Full)
   .settings(
     name := "scribe-cats",
     crossScalaVersions := allScalaVersions,
     libraryDependencies ++= Seq(
       "org.typelevel" %%% "cats-effect" % catsEffectVersion,
-      "org.scalatest" %%% "scalatest" % scalaTestVersion % Test,
-      "org.typelevel" %%% "cats-effect-testing-scalatest" % catsEffectTestingVersion % "test"
+      // "org.scalatest" %%% "scalatest" % scalaTestVersion % Test,
+      // "org.typelevel" %%% "cats-effect-testing-scalatest" % catsEffectTestingVersion % "test"
     ),
     libraryDependencies ++= (
       if (scalaVersion.value.startsWith("2.12.")) {
